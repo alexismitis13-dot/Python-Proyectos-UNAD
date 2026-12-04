@@ -1,0 +1,62 @@
+# Nombre del estudiante: Alexis Aldemar Mitis Delgado
+# Grupo: 213022_588
+# Programa: Ingeniería en Telecomunicaciones
+# Código Fuente: autoría propia
+
+# Matriz con al menos 6 productos: [Nombre del producto, Categoría, Precio base]
+menu_restaurante = [
+    ["Hamburguesa Doble", "Platos Fuertes", 24000],
+    ["Pizza Margarita", "Platos Fuertes", 28000],
+    ["Ensalada César", "Entradas", 15000],
+    ["Sopa de Pollo", "Entradas", 18000],
+    ["Jugo Natural", "Bebidas", 7000],
+    ["Torta de Chocolate", "Postres", 12000],
+    ["Lasagna Mixta", "Platos Fuertes", 26000],
+]
+
+CATEGORIA_OBJETIVO = "Platos Fuertes"
+UMBRAL_PRECIO = 20000
+DESCUENTO = 0.15
+
+def validar_precio(precio):
+    """Verifica que el precio sea un número positivo; si no, devuelve 0."""
+    try:
+        valor = float(precio)
+        if valor < 0:
+            print("Precio negativo detectado, se usará 0.")
+            return 0.0
+        return valor
+    except (ValueError, TypeError):
+        print("Precio inválido detectado, se usará 0.")
+        return 0.0
+
+def calcular_precio_final(producto, categoria_objetivo, umbral, descuento):
+    """Calcula el precio final aplicando 15 % de descuento si cumple las condiciones."""
+    nombre, categoria, precio_base = producto
+    precio_base_valido = validar_precio(precio_base)
+
+    if categoria == categoria_objetivo and precio_base_valido > umbral:
+        precio_final = precio_base_valido * (1 - descuento)
+    else:
+        precio_final = precio_base_valido
+
+    return precio_base_valido, precio_final
+
+def mostrar_menu_promocion(matriz_menu, categoria_objetivo, umbral, descuento):
+    """Recorre la matriz y muestra nombre, precio base y precio final de cada producto."""
+    print("=== MENÚ CON PROMOCIÓN (15% EN PLATOS FUERTES > $20,000) ===")
+    for item in matriz_menu:
+        nombre_producto = item[0]
+        precio_base, precio_final = calcular_precio_final(
+            item, categoria_objetivo, umbral, descuento
+        )
+        print(
+            f"Producto: {nombre_producto} | "
+            f"Precio base: ${precio_base:,.2f} | "
+            f"Precio final: ${precio_final:,.2f}"
+        )
+
+mostrar_menu_promocion(
+    menu_restaurante, CATEGORIA_OBJETIVO, UMBRAL_PRECIO, DESCUENTO
+)
+
